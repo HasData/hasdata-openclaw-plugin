@@ -1,5 +1,9 @@
 # HasData Plugin for OpenClaw
 
+The plugin uses the [HasData APIs](https://hasdata.com/apis/?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-openclaw-plugin).
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-openclaw-plugin) | [API documentation](https://docs.hasdata.com/introduction?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-openclaw-plugin)
+
 [![CI](https://github.com/HasData/hasdata-openclaw-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/HasData/hasdata-openclaw-plugin/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/HasData/hasdata-openclaw-plugin?sort=semver)](https://github.com/HasData/hasdata-openclaw-plugin/releases)
 [![npm](https://img.shields.io/npm/v/@hasdata/hasdata-openclaw-plugin)](https://www.npmjs.com/package/@hasdata/hasdata-openclaw-plugin)
