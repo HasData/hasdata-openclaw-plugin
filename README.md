@@ -9,6 +9,10 @@ Real-time web data for OpenClaw agents — Google SERP, Google Maps, Google News
 
 No proxy rotation, no headless-browser farm, no captcha solver to run — one tool call, structured JSON back.
 
+HasData is a web scraping API for high-volume structured data, with [ready APIs for more than 30 sources](https://hasdata.com/apis/?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-openclaw-plugin&utm_content=readme-link) under one key. Each `action` of the `hasdata` tool calls one of those APIs with your API key.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-openclaw-plugin&utm_content=readme-link) · [API documentation](https://docs.hasdata.com/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=hasdata-openclaw-plugin&utm_content=readme-link)
+
 ## Install
 
 ```sh
