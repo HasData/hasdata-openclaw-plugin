@@ -2094,6 +2094,604 @@ export const ENDPOINTS = {
       }
     }
   },
+  "ebay-product": {
+    "slug": "ebay-product",
+    "title": "eBay Product Scraper API",
+    "description": "The eBay Product Scraper API returns a full eBay listing by its ID, with price, variants, shipping, seller and reviews, on ebay.com and its country sites.",
+    "category": "eBay",
+    "method": "GET",
+    "path": "/scrape/ebay/product",
+    "cost": 10,
+    "required": [
+      "productId"
+    ],
+    "properties": {
+      "productId": {
+        "type": "string",
+        "description": "eBay item number, the digits after `/itm/` in the listing url.",
+        "wireName": "productId",
+        "default": "153019705014"
+      },
+      "variationId": {
+        "type": "string",
+        "description": "Variant to select, listed in `variantCombinations` of the response.",
+        "wireName": "variationId"
+      },
+      "domain": {
+        "type": "string",
+        "description": "eBay site to open the listing on; sets the language, currency and delivery country.",
+        "wireName": "domain",
+        "enum": [
+          "www.ebay.com",
+          "www.ebay.co.uk",
+          "www.ebay.de",
+          "www.ebay.ch",
+          "www.ebay.fr",
+          "www.ebay.it",
+          "www.ebay.es",
+          "www.ebay.nl",
+          "www.benl.ebay.be",
+          "www.befr.ebay.be",
+          "www.ebay.pl"
+        ]
+      }
+    }
+  },
+  "ebay-reviews": {
+    "slug": "ebay-reviews",
+    "title": "eBay Reviews Scraper API",
+    "description": "The eBay Reviews Scraper API returns the reviews of an eBay catalog product by its ePID, ten a page, with ratings, votes and photos.",
+    "category": "eBay",
+    "method": "GET",
+    "path": "/scrape/ebay/reviews",
+    "cost": 10,
+    "required": [
+      "epid"
+    ],
+    "properties": {
+      "epid": {
+        "type": "string",
+        "description": "eBay catalog product ID (ePID), `epid` in the eBay Search API response or the digits after `/p/` in the product url.",
+        "wireName": "epid",
+        "default": "8040996571"
+      },
+      "domain": {
+        "type": "string",
+        "description": "eBay site to read the reviews on; sets the language of dates and conditions.",
+        "wireName": "domain",
+        "enum": [
+          "www.ebay.com",
+          "www.ebay.co.uk",
+          "www.ebay.de"
+        ]
+      },
+      "q": {
+        "type": "string",
+        "description": "Text to find in the reviews.",
+        "wireName": "q"
+      },
+      "condition": {
+        "type": "string",
+        "description": "Condition of the item the reviewer bought.",
+        "wireName": "condition",
+        "enum": [
+          "new",
+          "refurbished",
+          "used"
+        ]
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order of the reviews.",
+        "wireName": "sort",
+        "default": "mostRelevant",
+        "enum": [
+          "mostRelevant",
+          "mostRecent",
+          "highestRated",
+          "lowestRated"
+        ]
+      },
+      "page": {
+        "type": "integer",
+        "description": "Page of reviews, ten reviews a page.",
+        "wireName": "page"
+      }
+    }
+  },
+  "ebay-search": {
+    "slug": "ebay-search",
+    "title": "eBay Search Scraper API",
+    "description": "The eBay Search Scraper API returns product listings from eBay search results by keyword or category, on ebay.com and its country sites.",
+    "category": "eBay",
+    "method": "GET",
+    "path": "/scrape/ebay/search",
+    "cost": 10,
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Search term; optional when `categoryId` is set.",
+        "wireName": "q",
+        "default": "coffee"
+      },
+      "domain": {
+        "type": "string",
+        "description": "eBay site to search; sets the country, language and currency of the results.",
+        "wireName": "domain",
+        "enum": [
+          "www.ebay.com",
+          "www.ebay.co.uk",
+          "www.ebay.de",
+          "www.ebay.ch",
+          "www.ebay.fr",
+          "www.ebay.it",
+          "www.ebay.es",
+          "www.ebay.nl",
+          "www.benl.ebay.be",
+          "www.befr.ebay.be",
+          "www.ebay.pl"
+        ]
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "eBay category id, listed in `categories` of the response; a top-level one also needs `q` or a filter.",
+        "wireName": "categoryId"
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order of the results.",
+        "wireName": "sort",
+        "default": "bestMatch",
+        "enum": [
+          "bestMatch",
+          "endingSoonest",
+          "newlyListed",
+          "priceLowToHigh",
+          "priceHighToLow"
+        ]
+      },
+      "exactSpelling": {
+        "type": "boolean",
+        "description": "Search the query as typed, without eBay adding results for a corrected spelling.",
+        "wireName": "exactSpelling"
+      },
+      "page": {
+        "type": "integer",
+        "description": "Page of results.",
+        "wireName": "page"
+      },
+      "resultsPerPage": {
+        "type": "string",
+        "description": "Number of results per page.",
+        "wireName": "resultsPerPage",
+        "default": "60",
+        "enum": [
+          "60",
+          "120",
+          "240"
+        ]
+      },
+      "minPrice": {
+        "type": "number",
+        "description": "Lowest item price in the currency of the site.",
+        "wireName": "minPrice"
+      },
+      "maxPrice": {
+        "type": "number",
+        "description": "Highest item price in the currency of the site.",
+        "wireName": "maxPrice"
+      },
+      "condition": {
+        "type": "array",
+        "description": "Item conditions to include.",
+        "wireName": "condition[]",
+        "items": {
+          "type": "string",
+          "enum": [
+            "new",
+            "openBox",
+            "refurbished",
+            "used",
+            "forParts"
+          ]
+        }
+      },
+      "buyingFormat": {
+        "type": "string",
+        "description": "How the item is sold.",
+        "wireName": "buyingFormat",
+        "enum": [
+          "auction",
+          "buyItNow",
+          "acceptsOffers"
+        ]
+      },
+      "showOnly": {
+        "type": "array",
+        "description": "Listings must match every selected option; `dealsAndSavings` is available only on www.ebay.com, www.ebay.co.uk and www.ebay.de, `authenticityGuarantee` only on those three, www.ebay.fr and www.ebay.it.",
+        "wireName": "showOnly[]",
+        "items": {
+          "type": "string",
+          "enum": [
+            "freeShipping",
+            "freeReturns",
+            "returnsAccepted",
+            "authorizedSeller",
+            "dealsAndSavings",
+            "saleItems",
+            "lots",
+            "charity",
+            "authenticityGuarantee",
+            "localPickup"
+          ]
+        }
+      },
+      "itemLocation": {
+        "type": "string",
+        "description": "Where the item is located, `regional` means North America or the European Union depending on the site.",
+        "wireName": "itemLocation",
+        "enum": [
+          "domestic",
+          "regional",
+          "worldwide"
+        ]
+      },
+      "itemCountry": {
+        "type": "string",
+        "description": "Country the item is located in; overrides `itemLocation`.",
+        "wireName": "itemCountry",
+        "enum": [
+          "ad",
+          "ae",
+          "af",
+          "ag",
+          "ai",
+          "al",
+          "am",
+          "ao",
+          "ar",
+          "as",
+          "at",
+          "au",
+          "aw",
+          "az",
+          "ba",
+          "bb",
+          "bd",
+          "be",
+          "bf",
+          "bg",
+          "bh",
+          "bi",
+          "bj",
+          "bm",
+          "bn",
+          "bo",
+          "br",
+          "bs",
+          "bt",
+          "bw",
+          "by",
+          "bz",
+          "ca",
+          "cd",
+          "cf",
+          "cg",
+          "ch",
+          "ci",
+          "ck",
+          "cl",
+          "cm",
+          "cn",
+          "co",
+          "cr",
+          "cs",
+          "cv",
+          "cy",
+          "cz",
+          "dd",
+          "dj",
+          "dk",
+          "dm",
+          "do",
+          "dz",
+          "ec",
+          "ee",
+          "eg",
+          "eh",
+          "er",
+          "es",
+          "et",
+          "fi",
+          "fj",
+          "fk",
+          "fm",
+          "fr",
+          "ga",
+          "gb",
+          "gd",
+          "ge",
+          "gf",
+          "gg",
+          "gh",
+          "gi",
+          "gl",
+          "gm",
+          "gn",
+          "gp",
+          "gq",
+          "gr",
+          "gt",
+          "gu",
+          "gw",
+          "gy",
+          "hk",
+          "hn",
+          "hr",
+          "ht",
+          "hu",
+          "id",
+          "ie",
+          "il",
+          "in",
+          "is",
+          "it",
+          "je",
+          "jm",
+          "jo",
+          "jp",
+          "ke",
+          "kg",
+          "kh",
+          "ki",
+          "km",
+          "kn",
+          "kr",
+          "kw",
+          "ky",
+          "kz",
+          "la",
+          "lb",
+          "lc",
+          "li",
+          "lk",
+          "lt",
+          "lu",
+          "lv",
+          "ma",
+          "mc",
+          "md",
+          "me",
+          "mg",
+          "mh",
+          "mk",
+          "ml",
+          "mm",
+          "mn",
+          "mo",
+          "mq",
+          "mr",
+          "ms",
+          "mt",
+          "mu",
+          "mv",
+          "mw",
+          "mx",
+          "my",
+          "mz",
+          "na",
+          "nc",
+          "ne",
+          "ng",
+          "nh",
+          "ni",
+          "nl",
+          "no",
+          "np",
+          "nr",
+          "nu",
+          "nz",
+          "om",
+          "pa",
+          "pe",
+          "pf",
+          "pg",
+          "ph",
+          "pk",
+          "pl",
+          "pm",
+          "pr",
+          "pt",
+          "pw",
+          "py",
+          "qa",
+          "re",
+          "rh",
+          "ro",
+          "ru",
+          "rw",
+          "sa",
+          "sb",
+          "sc",
+          "se",
+          "sg",
+          "sh",
+          "si",
+          "sk",
+          "sl",
+          "sm",
+          "sn",
+          "so",
+          "sr",
+          "sv",
+          "sz",
+          "tc",
+          "td",
+          "tg",
+          "th",
+          "tj",
+          "tm",
+          "tn",
+          "to",
+          "tr",
+          "tt",
+          "tv",
+          "tw",
+          "tz",
+          "ua",
+          "ug",
+          "us",
+          "uy",
+          "uz",
+          "va",
+          "vc",
+          "vd",
+          "ve",
+          "vg",
+          "vi",
+          "wf",
+          "ws",
+          "yd",
+          "yt",
+          "za",
+          "zm"
+        ]
+      },
+      "postalCode": {
+        "type": "string",
+        "description": "Postal code to deliver to, in the country of the site; affects shipping cost and delivery time.",
+        "wireName": "postalCode"
+      },
+      "includeSellers": {
+        "type": "string",
+        "description": "Comma-separated seller usernames to return items from, up to 10.",
+        "wireName": "includeSellers"
+      },
+      "excludeSellers": {
+        "type": "string",
+        "description": "Comma-separated seller usernames to hide items of, up to 10; ignored when `includeSellers` is set.",
+        "wireName": "excludeSellers"
+      },
+      "facet": {
+        "type": "string",
+        "description": "Item filters as `name:value`, one per line, listed in `facets` of the response.",
+        "wireName": "facet"
+      }
+    }
+  },
+  "ebay-seller": {
+    "slug": "ebay-seller",
+    "title": "eBay Seller Scraper API",
+    "description": "The eBay Seller Scraper API returns the profile of an eBay seller or store and its products, on ebay.com and its country sites.",
+    "category": "eBay",
+    "method": "GET",
+    "path": "/scrape/ebay/seller",
+    "cost": 10,
+    "required": [
+      "sellerId"
+    ],
+    "properties": {
+      "sellerId": {
+        "type": "string",
+        "description": "eBay username, `seller.username` in the eBay Search and Product API responses, or the store name after `/str/` in the store url.",
+        "wireName": "sellerId",
+        "default": "antonline"
+      },
+      "sellerType": {
+        "type": "string",
+        "description": "What `sellerId` is, a username or a store name.",
+        "wireName": "sellerType",
+        "enum": [
+          "user",
+          "store"
+        ]
+      },
+      "domain": {
+        "type": "string",
+        "description": "eBay site to open the seller on; sets the language, currency and delivery country.",
+        "wireName": "domain",
+        "enum": [
+          "www.ebay.com",
+          "www.ebay.co.uk",
+          "www.ebay.de",
+          "www.ebay.ch",
+          "www.ebay.fr",
+          "www.ebay.it",
+          "www.ebay.es",
+          "www.ebay.nl",
+          "www.benl.ebay.be",
+          "www.befr.ebay.be",
+          "www.ebay.pl"
+        ]
+      },
+      "storeCategoryId": {
+        "type": "string",
+        "description": "Category of the store's own, `storeCategoryId` in `categories` of the response.",
+        "wireName": "storeCategoryId"
+      },
+      "categoryId": {
+        "type": "string",
+        "description": "eBay category, `categoryId` in `categories` of the response.",
+        "wireName": "categoryId"
+      },
+      "condition": {
+        "type": "array",
+        "description": "Item conditions to include.",
+        "wireName": "condition[]",
+        "items": {
+          "type": "string",
+          "enum": [
+            "new",
+            "used",
+            "notSpecified"
+          ]
+        }
+      },
+      "buyingFormat": {
+        "type": "string",
+        "description": "How the item is sold.",
+        "wireName": "buyingFormat",
+        "enum": [
+          "auction",
+          "buyItNow"
+        ]
+      },
+      "freeShipping": {
+        "type": "boolean",
+        "description": "Only items with free shipping.",
+        "wireName": "freeShipping"
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order of the products.",
+        "wireName": "sort",
+        "default": "bestMatch",
+        "enum": [
+          "bestMatch",
+          "endingSoonest",
+          "newlyListed",
+          "priceLowToHigh",
+          "priceHighToLow"
+        ]
+      },
+      "page": {
+        "type": "integer",
+        "description": "Page of results.",
+        "wireName": "page"
+      },
+      "resultsPerPage": {
+        "type": "string",
+        "description": "Number of results per page.",
+        "wireName": "resultsPerPage",
+        "enum": [
+          "24",
+          "48",
+          "72"
+        ]
+      }
+    }
+  },
   "facebook-profile": {
     "slug": "facebook-profile",
     "title": "Facebook Profile Scraper API",
@@ -3760,12 +4358,12 @@ export const ENDPOINTS = {
       },
       "outboundTimes": {
         "type": "string",
-        "description": "Set up to 4 time boundaries (2 for departure, 2 for arrival) to filter flights. Each number represents the start of an hour. Examples: - `6,20` → 6:00 AM - 9:00 PM departure - `1,15` → 1:00 AM - 4:00 PM departure - `7,18,2,21` → 7:00 AM - 9:00 PM departure, 2:00 AM - 10:00 PM arrival",
+        "description": "Set up to 4 time boundaries (2 for departure, 2 for arrival) to filter flights. Each number represents the start of an hour. Examples: - `6,20` → 6:00 AM - 9:00 PM departure - `1,15` → 1:00 AM - 4:00 PM departure - `7,18,2,21` → 7:00 AM - 7:00 PM departure, 2:00 AM - 10:00 PM arrival",
         "wireName": "outboundTimes"
       },
       "returnTimes": {
         "type": "string",
-        "description": "Set up to 4 time boundaries (2 for departure, 2 for arrival) to filter return flights. Each number represents the start of an hour. Examples: - `6,20` → 6:00 AM - 9:00 PM departure - `1,15` → 1:00 AM - 4:00 PM departure - `7,18,2,21` → 7:00 AM - 9:00 PM departure, 2:00 AM - 10:00 PM arrival",
+        "description": "Set up to 4 time boundaries (2 for departure, 2 for arrival) to filter return flights. Each number represents the start of an hour. Examples: - `6,20` → 6:00 AM - 9:00 PM departure - `1,15` → 1:00 AM - 4:00 PM departure - `7,18,2,21` → 7:00 AM - 7:00 PM departure, 2:00 AM - 10:00 PM arrival",
         "wireName": "returnTimes"
       },
       "lessEmissions": {
@@ -18561,6 +19159,191 @@ export const ENDPOINTS = {
         "type": "integer",
         "description": "The page number of the results.",
         "wireName": "page"
+      }
+    }
+  },
+  "realtor-listing": {
+    "slug": "realtor-listing",
+    "title": "Realtor.com Listing Scraper API",
+    "description": "The Realtor.com Listing Scraper API returns homes for sale, homes for rent and sold homes from Realtor.com by location and filters.",
+    "category": "Realtor.com",
+    "method": "GET",
+    "path": "/scrape/realtor/listing",
+    "cost": 10,
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "US city, neighborhood, ZIP code, county or state to search in.",
+        "wireName": "keyword",
+        "default": "New York, NY"
+      },
+      "type": {
+        "type": "string",
+        "description": "Whether to return homes for sale, homes for rent or sold homes.",
+        "wireName": "type",
+        "enum": [
+          "forSale",
+          "forRent",
+          "sold"
+        ]
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order of the listings.",
+        "wireName": "sort",
+        "enum": [
+          "relevant",
+          "newest",
+          "soldDate",
+          "priceLowToHigh",
+          "priceHighToLow",
+          "priceReduced",
+          "openHouseDate",
+          "yearBuilt",
+          "squareFeet",
+          "lotSize",
+          "photoCount"
+        ]
+      },
+      "priceMin": {
+        "type": "number",
+        "description": "Lowest price or monthly rent in US dollars.",
+        "wireName": "price[min]"
+      },
+      "priceMax": {
+        "type": "number",
+        "description": "Highest price or monthly rent in US dollars.",
+        "wireName": "price[max]"
+      },
+      "hoa": {
+        "type": "number",
+        "description": "Highest monthly HOA fee in US dollars.",
+        "wireName": "hoa"
+      },
+      "homeTypes": {
+        "type": "array",
+        "description": "Home types to include.",
+        "wireName": "homeTypes[]",
+        "items": {
+          "type": "string",
+          "enum": [
+            "house",
+            "condo",
+            "townhome",
+            "multiFamily",
+            "manufactured",
+            "lot",
+            "farm",
+            "coop",
+            "condop",
+            "apartment"
+          ]
+        }
+      },
+      "bedsMin": {
+        "type": "number",
+        "description": "Fewest bedrooms.",
+        "wireName": "beds[min]"
+      },
+      "bedsMax": {
+        "type": "number",
+        "description": "Most bedrooms.",
+        "wireName": "beds[max]"
+      },
+      "bathsMin": {
+        "type": "number",
+        "description": "Fewest bathrooms.",
+        "wireName": "baths[min]"
+      },
+      "bathsMax": {
+        "type": "number",
+        "description": "Most bathrooms.",
+        "wireName": "baths[max]"
+      },
+      "squareFeetMin": {
+        "type": "number",
+        "description": "Smallest living area in square feet.",
+        "wireName": "squareFeet[min]"
+      },
+      "squareFeetMax": {
+        "type": "number",
+        "description": "Largest living area in square feet.",
+        "wireName": "squareFeet[max]"
+      },
+      "lotSizeMin": {
+        "type": "number",
+        "description": "Smallest lot in square feet.",
+        "wireName": "lotSize[min]"
+      },
+      "lotSizeMax": {
+        "type": "number",
+        "description": "Largest lot in square feet.",
+        "wireName": "lotSize[max]"
+      },
+      "yearBuiltMin": {
+        "type": "number",
+        "description": "Earliest year the home was built.",
+        "wireName": "yearBuilt[min]"
+      },
+      "yearBuiltMax": {
+        "type": "number",
+        "description": "Latest year the home was built.",
+        "wireName": "yearBuilt[max]"
+      },
+      "garageSpotsMin": {
+        "type": "integer",
+        "description": "Fewest garage spots.",
+        "wireName": "garageSpotsMin"
+      },
+      "newConstruction": {
+        "type": "boolean",
+        "description": "Only newly built homes.",
+        "wireName": "newConstruction"
+      },
+      "pets": {
+        "type": "array",
+        "description": "Pets the rental must allow.",
+        "wireName": "pets[]",
+        "items": {
+          "type": "string",
+          "enum": [
+            "cats",
+            "dogs"
+          ]
+        }
+      },
+      "page": {
+        "type": "integer",
+        "description": "Page of results.",
+        "wireName": "page"
+      }
+    }
+  },
+  "realtor-property": {
+    "slug": "realtor-property",
+    "title": "Realtor.com Property Scraper API",
+    "description": "The Realtor.com Property Scraper API returns the details of one home from Realtor.com by its URL.",
+    "category": "Realtor.com",
+    "method": "GET",
+    "path": "/scrape/realtor/property",
+    "cost": 10,
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "URL of the property page on Realtor.com.",
+        "wireName": "url",
+        "default": "https://www.realtor.com/realestateandhomes-detail/109-111-Marine-Rd_Boston_MA_02127_M95748-45114"
+      },
+      "listingId": {
+        "type": "string",
+        "description": "Listing of the property to return instead of the main one.",
+        "wireName": "listingId"
       }
     }
   },
